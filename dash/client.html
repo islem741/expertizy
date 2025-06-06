@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expertizy - Clients Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="client.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i> Admin Panel
+            </div>
+            <ul class="menu">
+                <li><a href="dashadmin.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="expertadmin.html"><i class="fas fa-user-tie"></i> Experts</a></li>
+                <li class="active"><a href="#"><i class="fas fa-users"></i> Clients</a></li>
+                <li><a href="app.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="payment.html"><i class="fas fa-wallet"></i> Payments</a></li>
+            </ul>
+            <div class="logout">
+                <a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Navigation -->
+            <div class="top-nav">
+                <div class="search-box">
+                    <input type="text" placeholder="Search clients..." id="searchInput">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="user-profile">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Admin">
+                    <div class="profile-dropdown">
+                        <span>Admin User <i class="fas fa-chevron-down"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <h2>Clients Management</h2>
+                
+                <!-- Stats Cards -->
+                <div class="stats-cards">
+                    <div class="card">
+                        <div class="card-icon total-clients">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>1,245</h3>
+                            <p>Total Clients</p>
+                        </div>
+                        <div class="card-progress up">
+                            <span>+15%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon active-clients">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>892</h3>
+                            <p>Active Clients</p>
+                        </div>
+                        <div class="card-progress up">
+                            <span>+8%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon consultations">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>3,847</h3>
+                            <p>Total Consultations</p>
+                        </div>
+                        <div class="card-progress up">
+                            <span>+22%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon satisfaction">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>4.7</h3>
+                            <p>Avg Satisfaction</p>
+                        </div>
+                        <div class="card-progress up">
+                            <span>+0.3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content Grid -->
+                <div class="main-content-grid">
+                    <!-- Clients Section -->
+                    <div class="clients-section">
+                        <div class="section-header">
+                            <h3>Gestion des Clients</h3>
+                        </div>
+                        
+                        <!-- Filter Tabs -->
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-filter="all">Tous les Clients</button>
+                        </div>
+
+                        <!-- Clients Table Container -->
+                        <div class="clients-table-container">
+                            <table class="clients-table">
+                                <thead>
+                                    <tr>
+                                        <th>Client</th>
+                                        <th>Email</th>
+                                        <th>Téléphone</th>
+                                        <th>Consultations</th>
+                                        <th>Statut</th>
+                                        <th>Évaluation</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr onclick="openClientModal()">
+                                        <td>
+                                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Amira Ben Ammar">
+                                            Amira Ben Ammar
+                                        </td>
+                                        <td>amira.benammar@example.com</td>
+                                        <td>+216 12 345 678</td>
+                                        <td>8</td>
+                                        <td><span class="status active">Active</span></td>
+                                        <td class="rating">
+                                            <div class="stars">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star-half-alt"></i>
+                                            </div>
+                                            <span class="rating-value">4.5</span>
+                                        </td>
+                                        <td>
+                                            <button class="action-btn view" title="Voir Détails">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="action-btn message" title="Envoyer Message">
+                                                <i class="fas fa-envelope"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr onclick="openClientModal()">
+                                        <td>
+                                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Mohamed Trabelsi">
+                                            Mohamed Trabelsi
+                                        </td>
+                                        <td>mohamed.trabelsi@example.com</td>
+                                        <td>+216 98 765 432</td>
+                                        <td>5</td>
+                                        <td><span class="status active">Active</span></td>
+                                        <td class="rating">
+                                            <div class="stars">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                            <span class="rating-value">4.0</span>
+                                        </td>
+                                        <td>
+                                            <button class="action-btn view" title="Voir Détails">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="action-btn message" title="Envoyer Message">
+                                                <i class="fas fa-envelope"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr onclick="openClientModal()">
+                                        <td>
+                                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Fatma Boukadida">
+                                            Fatma Boukadida
+                                        </td>
+                                        <td>fatma.boukadida@example.com</td>
+                                        <td>+216 21 345 678</td>
+                                        <td>12</td>
+                                        <td><span class="status active">Active</span></td>
+                                        <td class="rating">
+                                            <div class="stars">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <span class="rating-value">5.0</span>
+                                        </td>
+                                        <td>
+                                            <button class="action-btn view" title="Voir Détails">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="action-btn message" title="Envoyer Message">
+                                                <i class="fas fa-envelope"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr onclick="openClientModal()">
+                                        <td>
+                                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Karim Gharsallah">
+                                            Karim Gharsallah
+                                        </td>
+                                        <td>karim.gharsallah@example.com</td>
+                                        <td>+216 54 321 987</td>
+                                        <td>3</td>
+                                        <td><span class="status inactive">Inactive</span></td>
+                                        <td class="rating">
+                                            <div class="stars">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                            <span class="rating-value">3.0</span>
+                                        </td>
+                                        <td>
+                                            <button class="action-btn view" title="Voir Détails">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="action-btn message" title="Envoyer Message">
+                                                <i class="fas fa-envelope"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr onclick="openClientModal()">
+                                        <td>
+                                            <img src="https://randomuser.me/api/portraits/women/25.jpg" alt="Leila Saadi">
+                                            Leila Saadi
+                                        </td>
+                                        <td>leila.saadi@example.com</td>
+                                        <td>+216 76 543 210</td>
+                                        <td>7</td>
+                                        <td><span class="status active">Active</span></td>
+                                        <td class="rating">
+                                            <div class="stars">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star-half-alt"></i>
+                                            </div>
+                                            <span class="rating-value">4.5</span>
+                                        </td>
+                                        <td>
+                                            <button class="action-btn view" title="Voir Détails">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="action-btn message" title="Envoyer Message">
+                                                <i class="fas fa-envelope"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Table Footer with Pagination -->
+                        <div class="table-footer">
+                            <div class="showing-entries">
+                                Affichage <span class="current-page">1</span> à <span>5</span> sur <span>856</span> entrées
+                            </div>
+                            <div class="pagination-controls">
+                                <button class="pagination-btn" disabled>
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="pagination-btn active">1</button>
+                                <button class="pagination-btn">2</button>
+                                <button class="pagination-btn">3</button>
+                                <button class="pagination-btn">4</button>
+                                <button class="pagination-btn">5</button>
+                                <button class="pagination-btn">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity Sidebar -->
+                    <div class="sidebar-content">
+                        <div class="recent-activity">
+                            <div class="section-header">
+                                <h3>Activité Récente</h3>
+                                <a href="#" class="view-all">Voir Tout</a>
+                            </div>
+                            <div class="activity-list">
+                                <div class="activity-item new-client">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p><strong>Nouveau client</strong> enregistré - Youssef Hammami</p>
+                                        <div class="activity-time">Il y a 2 heures</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item payment">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-dollar-sign"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p><strong>Paiement reçu</strong> de Amira Ben Ammar (450 TND)</p>
+                                        <div class="activity-time">Il y a 5 heures</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item feedback">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p><strong>Nouvel avis</strong> de Mohamed Trabelsi (5 étoiles)</p>
+                                        <div class="activity-time">Il y a 1 jour</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item new-client">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p><strong>Nouveau client</strong> enregistré - Salma Abid</p>
+                                        <div class="activity-time">Il y a 1 jour</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item payment">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-dollar-sign"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p><strong>Paiement reçu</strong> de Karim Gharsallah (300 TND)</p>
+                                        <div class="activity-time">Il y a 2 jours</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Details Modal -->
+    <div class="modal" id="clientModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Détails du Client</h3>
+                <button class="close-modal" onclick="closeClientModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="client-details">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Amira Ben Ammar" class="client-avatar">
+                    <div class="client-info">
+                        <h4>Amira Ben Ammar</h4>
+                        <div class="client-meta">
+                            <span><i class="fas fa-envelope"></i> amira.benammar@example.com</span>
+                            <span><i class="fas fa-phone"></i> +216 12 345 678</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Tunis, Tunisie</span>
+                            <span><i class="fas fa-calendar-alt"></i> Inscrit: 15 Jan 2022</span>
+                        </div>
+                        <div class="client-meta">
+                            <span><i class="fas fa-chart-line"></i> 8 Consultations</span>
+                            <span><i class="fas fa-star"></i> 4.5 Note Moyenne</span>
+                            <span><i class="fas fa-dollar-sign"></i> 2,450 TND Total Dépensé</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" data-tab="consultations">Consultations</button>
+                    <button class="tab" data-tab="payments">Paiements</button>
+                    <button class="tab" data-tab="feedback">Avis</button>
+                </div>
+
+                <div class="tab-content active" id="consultations">
+                    <div class="consultation-item">
+                        <div class="consultation-date">
+                            <div>15 Mai</div>
+                            <div>2023</div>
+                        </div>
+                        <div class="expert-info">
+                            <h5>Conseil Financier</h5>
+                            <p>Avec Dr. Ali Ben Salem - Expert Financier</p>
+                        </div>
+                        <div class="consultation-status completed">Terminé</div>
+                    </div>
+                    <div class="consultation-item">
+                        <div class="consultation-date">
+                            <div>02 Mai</div>
+                            <div>2023</div>
+                        </div>
+                        <div class="expert-info">
+                            <h5>Orientation Professionnelle</h5>
+                            <p>Avec Dr. Samira Ghozzi - Conseillère en Carrière</p>
+                        </div>
+                        <div class="consultation-status completed">Terminé</div>
+                    </div>
+                    <div class="consultation-item">
+                        <div class="consultation-date">
+                            <div>22 Avr</div>
+                            <div>2023</div>
+                        </div>
+                        <div class="expert-info">
+                            <h5>Consultation Juridique</h5>
+                            <p>Avec Me. Hichem Ben Youssef - Avocat</p>
+                        </div>
+                        <div class="consultation-status completed">Terminé</div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="payments">
+                    <div class="payment-item">
+                        <div class="payment-info">
+                            <h5>Session de Conseil Financier</h5>
+                            <p>15 Mai 2023</p>
+                        </div>
+                        <div class="payment-amount">450 TND</div>
+                    </div>
+                    <div class="payment-item">
+                        <div class="payment-info">
+                            <h5>Forfait Orientation Professionnelle</h5>
+                            <p>02 Mai 2023</p>
+                        </div>
+                        <div class="payment-amount">750 TND</div>
+                    </div>
+                    <div class="payment-item">
+                        <div class="payment-info">
+                            <h5>Consultation Juridique</h5>
+                            <p>22 Avr 2023</p>
+                        </div>
+                        <div class="payment-amount">500 TND</div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="feedback">
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-expert">Dr. Ali Ben Salem</div>
+                            <div class="comment-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                        <div class="comment-text">
+                            "Dr. Ben Salem m'a fourni des conseils financiers très utiles pour gérer mon entreprise. Ses explications étaient claires et il a pris le temps de répondre à toutes mes questions."
+                        </div>
+                        <div class="comment-date">Posté le 16 Mai 2023</div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-expert">Dr. Samira Ghozzi</div>
+                            <div class="comment-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="comment-text">
+                            "Dr. Ghozzi a été exceptionnelle dans son analyse de ma situation professionnelle. Grâce à ses conseils, j'ai pu obtenir une promotion dans mon travail. Je recommande vivement ses services!"
+                        </div>
+                        <div class="comment-date">Posté le 03 Mai 2023</div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-expert">Me. Hichem Ben Youssef</div>
+                            <div class="comment-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="comment-text">
+                            "Me. Ben Youssef m'a aidé à résoudre un problème juridique complexe avec mon propriétaire. Professionnel et compétent, même si la consultation était un peu courte à mon goût."
+                        </div>
+                        <div class="comment-date">Posté le 23 Avr 2023</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        <script src="client.js"></script>
+    <body>
+</html>

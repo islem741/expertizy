@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expertizy - Appointments</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+    <link rel="stylesheet" href="dashadmin.css">
+    <link rel="stylesheet" href="appointments.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i> Admin Panel
+            </div>
+            <ul class="menu">
+                <li><a href="dashadmin.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="expertadmin.html"><i class="fas fa-user-tie"></i> Experts</a></li>
+                <li><a href="client.html"><i class="fas fa-users"></i> Clients</a></li>
+                <li class="active"><a href="appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                <li><a href="payment.html"><i class="fas fa-wallet"></i> Payments</a></li>
+            </ul>
+            <div class="logout">
+                <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Navigation -->
+            <div class="top-nav">
+                <div class="search-box">
+                    <input type="text" placeholder="Search appointments...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="user-profile">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">5</span>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Admin">
+                    <div class="profile-dropdown">
+                        <span>Admin User <i class="fas fa-chevron-down"></i></span>
+                        <div class="dropdown-content">
+                            <a href="#"><i class="fas fa-user"></i> Profile</a>
+                            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Content -->
+            <div class="dashboard-content">
+                <div class="appointments-header">
+                    <h2>Appointments Management</h2>
+                    <div class="appointment-actions">
+                        <div class="view-toggle">
+                            <button class="view-btn active" data-view="calendar"><i class="fas fa-calendar-alt"></i> Calendar</button>
+                            <button class="view-btn" data-view="list"><i class="fas fa-list"></i> List</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Calendar View -->
+                <div class="calendar-view" id="calendarView">
+                    <div id="calendar"></div>
+                </div>
+
+                <!-- List View (Hidden by default) -->
+                <div class="list-view" id="listView" style="display: none;">
+                    <div class="appointments-table-container">
+                        <table class="appointments-table">
+                            <thead>
+                                <tr>
+                                    <th>Date & Time</th>
+                                    <th>Expert</th>
+                                    <th>Client</th>
+                                    <th>Service</th>
+                                    <th>Duration</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="date">May 10, 2023</span>
+                                        <span class="time">10:30 AM</span>
+                                    </td>
+                                    <td>
+                                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Expert">
+                                        <span>Dr. Amira Ben Ammar</span>
+                                    </td>
+                                    <td>
+                                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Client">
+                                        <span>Mohamed Dridi</span>
+                                    </td>
+                                    <td>Medical Consultation</td>
+                                    <td>30 mins</td>
+                                    <td>Video Call</td>
+                                    <td><span class="status scheduled">Scheduled</span></td>
+                                    <td>
+                                        <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                        <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                        <button class="action-btn cancel"><i class="fas fa-times"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="date">May 10, 2023</span>
+                                        <span class="time">2:00 PM</span>
+                                    </td>
+                                    <td>
+                                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Expert">
+                                        <span>Maître Karim Trabelsi</span>
+                                    </td>
+                                    <td>
+                                        <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Client">
+                                        <span>Leila Abid</span>
+                                    </td>
+                                    <td>Legal Advice</td>
+                                    <td>60 mins</td>
+                                    <td>Phone Call</td>
+                                    <td><span class="status scheduled">Scheduled</span></td>
+                                    <td>
+                                        <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                        <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                        <button class="action-btn cancel"><i class="fas fa-times"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="date">May 9, 2023</span>
+                                        <span class="time">9:00 AM</span>
+                                    </td>
+                                    <td>
+                                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Expert">
+                                        <span>Salma Boukadida</span>
+                                    </td>
+                                    <td>
+                                        <img src="https://randomuser.me/api/portraits/men/19.jpg" alt="Client">
+                                        <span>Youssef Hammami</span>
+                                    </td>
+                                    <td>Business Strategy</td>
+                                    <td>45 mins</td>
+                                    <td>Video Call</td>
+                                    <td><span class="status completed">Completed</span></td>
+                                    <td>
+                                        <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                        <button class="action-btn notes"><i class="fas fa-file-alt"></i></button>
+                                        <button class="action-btn invoice"><i class="fas fa-file-invoice-dollar"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="date">May 8, 2023</span>
+                                        <span class="time">11:30 AM</span>
+                                    </td>
+                                    <td>
+                                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Expert">
+                                        <span>Prof. Mohamed Gharbi</span>
+                                    </td>
+                                    <td>
+                                        <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Client">
+                                        <span>Samia Ben Youssef</span>
+                                    </td>
+                                    <td>Tech Consultation</td>
+                                    <td>60 mins</td>
+                                    <td>In-Person</td>
+                                    <td><span class="status canceled">Canceled</span></td>
+                                    <td>
+                                        <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                        <button class="action-btn reschedule"><i class="fas fa-calendar-plus"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <div class="pagination-info">
+                            Showing 1-4 of 24 appointments
+                        </div>
+                        <div class="pagination-controls">
+                            <button class="pagination-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                            <span class="current-page">1</span>
+                            <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Appointment Modal -->
+    <div class="modal" id="createAppointmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Appointment</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createAppointmentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointmentExpert">Expert</label>
+                            <select id="appointmentExpert" required>
+                                <option value="">Select expert</option>
+                                <option value="1">Dr. Amira Ben Ammar</option>
+                                <option value="2">Maître Karim Trabelsi</option>
+                                <option value="3">Salma Boukadida</option>
+                                <option value="4">Prof. Mohamed Gharbi</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentClient">Client</label>
+                            <select id="appointmentClient" required>
+                                <option value="">Select client</option>
+                                <option value="1">Mohamed Dridi</option>
+                                <option value="2">Leila Abid</option>
+                                <option value="3">Youssef Hammami</option>
+                                <option value="4">Samia Ben Youssef</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointmentDate">Date</label>
+                            <input type="date" id="appointmentDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentTime">Time</label>
+                            <input type="time" id="appointmentTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentDuration">Duration</label>
+                            <select id="appointmentDuration" required>
+                                <option value="30">30 minutes</option>
+                                <option value="45">45 minutes</option>
+                                <option value="60" selected>60 minutes</option>
+                                <option value="90">90 minutes</option>
+                                <option value="120">120 minutes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointmentService">Service</label>
+                            <select id="appointmentService" required>
+                                <option value="">Select service</option>
+                                <option value="consultation">Consultation</option>
+                                <option value="legal">Legal Advice</option>
+                                <option value="medical">Medical Consultation</option>
+                                <option value="business">Business Strategy</option>
+                                <option value="tech">Tech Consultation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentType">Type</label>
+                            <select id="appointmentType" required>
+                                <option value="video">Video Call</option>
+                                <option value="phone">Phone Call</option>
+                                <option value="in-person">In-Person</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentNotes">Notes</label>
+                        <textarea id="appointmentNotes" rows="3" placeholder="Any additional notes..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary close-modal">Cancel</button>
+                        <button type="submit" class="btn-primary">Create Appointment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Details Modal -->
+    <div class="modal" id="appointmentDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Appointment Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="appointment-detail-header">
+                    <h4 id="detailService">Medical Consultation</h4>
+                    <span class="status scheduled" id="detailStatus">Scheduled</span>
+                </div>
+                <div class="appointment-detail-time">
+                    <i class="fas fa-calendar-day"></i>
+                    <span id="detailDate">May 10, 2023 at 10:30 AM</span>
+                    <span id="detailDuration">(30 minutes)</span>
+                </div>
+                <div class="appointment-detail-type">
+                    <i class="fas fa-video"></i>
+                    <span id="detailType">Video Call</span>
+                </div>
+                
+                <div class="appointment-participants">
+                    <div class="participant expert">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Expert">
+                        <div class="participant-info">
+                            <h5>Expert</h5>
+                            <p>Dr. Amira Ben Ammar</p>
+                            <p>Medical Consultant</p>
+                            <p><i class="fas fa-envelope"></i> amira@example.com</p>
+                        </div>
+                    </div>
+                    <div class="participant client">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Client">
+                        <div class="participant-info">
+                            <h5>Client</h5>
+                            <p>Mohamed Dridi</p>
+                            <p>Individual</p>
+                            <p><i class="fas fa-envelope"></i> mohamed@example.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="appointment-notes">
+                    <h5><i class="fas fa-sticky-note"></i> Notes</h5>
+                    <p id="detailNotes">Follow-up consultation for previous medical condition. Patient requested specific tests to be discussed.</p>
+                </div>
+                
+                <div class="appointment-actions">
+                    <button class="btn-primary" id="joinMeetingBtn"><i class="fas fa-video"></i> Join Meeting</button>
+                    <button class="btn-secondary" id="rescheduleBtn"><i class="fas fa-calendar-alt"></i> Reschedule</button>
+                    <button class="btn-secondary" id="sendReminderBtn"><i class="fas fa-bell"></i> Send Reminder</button>
+                    <button class="btn-danger" id="cancelAppointmentBtn"><i class="fas fa-times"></i> Cancel Appointment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashadmin.js"></script>
+    <script src="appointments.js"></script>
+</body>
+</html>
